@@ -1,6 +1,6 @@
 Event handlers are functions or methods you use as arguments to `OnXxx` (e.g.: [`OnMessageCreate`](https://godoc.org/github.com/skwair/discord#Client.OnMessageCreate)) methods of an Harmony [`Client`](https://godoc.org/github.com/skwair/discord#Client). Think of them as callbacks.
 
-Those handlers have no notion of `context.Context` simply because their caller have no idea when they should cancel them. But, since [they run in a separate goroutine](https://github.com/skwair/harmony/blob/dcbc559f1f3d9e24906cf5d9d3857b4f59d8f6e0/dispatch.go#L349) and to prevent resource leaks, if you happen to use methods/functions that take `context.Context` as a parameter, then a good practice would be to create a `context.WithTimeout` at the root of your event handler.
+Those handlers have no notion of `context.Context` simply because their caller have no idea when it should cancel them. But, since [they run in a separate goroutine](https://github.com/skwair/harmony/blob/dcbc559f1f3d9e24906cf5d9d3857b4f59d8f6e0/dispatch.go#L349) and to prevent resource leaks, if you happen to use methods/functions that take `context.Context` as a parameter, then a good practice would be to create a `context.WithTimeout` at the root of your event handler.
 
 Here is an example:
 
